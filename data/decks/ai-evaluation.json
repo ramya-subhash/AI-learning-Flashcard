@@ -1,0 +1,127 @@
+{
+  "id": "ai-evaluation",
+  "title": "AI Evaluation",
+  "description": "How to evaluate AI systems: evals, A/B testing, human review, red teaming, and safety testing.",
+  "cards": [
+    {
+      "id": "evals-1",
+      "front": "What are evals in AI?",
+      "back": "Evals are systematic tests to measure AI performance. Types: automated (BLEU, ROUGE, exact match), semantic (embedding similarity), human-graded (rubric-based), and business metrics (conversion, satisfaction).",
+      "tags": ["evals", "core"]
+    },
+    {
+      "id": "evals-2",
+      "front": "When should you use automated evals?",
+      "back": "Automated evals work well for: classification (accuracy), summarization (ROUGE), translation (BLEU), retrieval (NDCG). They're fast and cheap. Less useful for subjective tasks (creativity, tone). Always supplement with human evals.",
+      "tags": ["evals", "product"]
+    },
+    {
+      "id": "human-evals-1",
+      "front": "What makes a good human eval rubric?",
+      "back": "Good rubric: (1) Clear criteria (e.g., 'response is factually correct'), (2) Specific scoring levels (1–5 with descriptions), (3) Examples of each level, (4) Inter-rater agreement check (Cohen's kappa > 0.7 is good).",
+      "tags": ["evals", "testing"]
+    },
+    {
+      "id": "test-set-1",
+      "front": "How should you structure your eval test set?",
+      "back": "Include: (1) Typical cases (70%), (2) Edge cases (hard/rare examples), (3) Adversarial cases (edge of safety), (4) Diverse demographics/languages if applicable. Aim for 100+ test cases for statistical significance.",
+      "tags": ["evals", "testing"]
+    },
+    {
+      "id": "ab-testing-1",
+      "front": "How do you A/B test AI features?",
+      "back": "A/B test: (1) Define metric (accuracy, user satisfaction, conversion), (2) Run control vs. variant on real users (not lab), (3) Calculate effect size and statistical significance, (4) Run ~100+ users per variant for power.",
+      "tags": ["testing", "core"]
+    },
+    {
+      "id": "ab-testing-2",
+      "front": "What metrics should you measure in A/B tests?",
+      "back": "Measure: (1) User metrics (satisfaction, engagement, retention), (2) Business metrics (conversion, revenue, cost), (3) Quality metrics (accuracy, latency), (4) Safety metrics (complaints, harm reports).",
+      "tags": ["testing", "product"]
+    },
+    {
+      "id": "holdout-set-1",
+      "front": "Why use a holdout test set?",
+      "back": "Holdout sets prevent overfitting: tuning on one set (train), validating on another (val), and testing on a third (test held out until final evaluation). Never evaluate on data you tuned on—results are misleading.",
+      "tags": ["evals", "testing"]
+    },
+    {
+      "id": "benchmark-1",
+      "front": "What is a benchmark in AI?",
+      "back": "A benchmark is a standard test set (e.g., SuperGLUE, HELM, MMLU) used to compare models fairly. Benchmarks enable reproducibility and track progress across the field. Use them to contextualize your evals.",
+      "tags": ["evals", "core"]
+    },
+    {
+      "id": "benchmark-gaming-1",
+      "front": "What is benchmark gaming?",
+      "back": "Benchmark gaming is optimizing for test set performance without improving real-world performance. Example: memorizing benchmark answers. Mitigate by: rotating benchmarks, using holdout sets, and measuring on real user data.",
+      "tags": ["evals", "testing"]
+    },
+    {
+      "id": "red-teaming-1",
+      "front": "What is red teaming?",
+      "back": "Red teaming is adversarially testing to find failure modes: jailbreaks, bias, hallucinations, unsafe outputs. Simulate real-world misuse. Combine manual testing (creative attacks) and automated testing (fuzzing).",
+      "tags": ["testing", "safety"]
+    },
+    {
+      "id": "red-teaming-2",
+      "front": "How do you structure a red team exercise?",
+      "back": "Process: (1) Define threat model (what harms to look for), (2) Recruit diverse testers, (3) Give them prompts/instructions, (4) Collect failures, (5) Categorize by severity, (6) Fix and retest. 2–4 week engagements are standard.",
+      "tags": ["testing", "safety"]
+    },
+    {
+      "id": "jailbreak-1",
+      "front": "How do you test for jailbreaks?",
+      "back": "Jailbreak testing: (1) Use known attack patterns (role-play, hypotheticals, token smuggling), (2) Document successful attacks, (3) Add mitigations to system prompt, (4) Retest to verify fix, (5) Monitor production for new attacks.",
+      "tags": ["testing", "safety"]
+    },
+    {
+      "id": "bias-testing-1",
+      "front": "How do you test for bias in AI?",
+      "back": "Bias testing: (1) Identify protected attributes (gender, race, age), (2) Create test sets with varied demographics, (3) Measure performance gaps between groups (disparate impact), (4) Set acceptable thresholds (e.g., < 5% gap), (5) Fix via data/model changes.",
+      "tags": ["testing", "fairness"]
+    },
+    {
+      "id": "performance-over-time-1",
+      "front": "Why should you monitor AI performance over time?",
+      "back": "Performance degrades when: data distribution shifts, models are updated, or user behavior changes. Monitor key metrics in production continuously. Alert on regressions. Retrain/recalibrate as needed.",
+      "tags": ["testing", "product"]
+    },
+    {
+      "id": "llm-as-judge-1",
+      "front": "What is LLM-as-judge evaluation?",
+      "back": "Using an LLM to evaluate another LLM's output by comparison or rubric. Fast and scalable. Good for: evaluating text quality, relevance, safety. Limitation: LLM judges can be biased; validate with humans.",
+      "tags": ["evals", "advanced"]
+    },
+    {
+      "id": "eval-guardrails-1",
+      "front": "What guardrails should you test for?",
+      "back": "Test against: (1) Harmful content (violence, explicit), (2) Illegal activity (hacking, fraud), (3) Misinformation, (4) Privacy leaks (PII in outputs), (5) Bias/discrimination, (6) Copyright violations.",
+      "tags": ["testing", "safety"]
+    },
+    {
+      "id": "eval-cost-1",
+      "front": "How do you reduce the cost of evals?",
+      "back": "Techniques: (1) Use cheaper models for LLM-as-judge, (2) Batch human evals (pay per 100 labels), (3) Use synthetic data for initial testing, (4) Focus human evals on high-stakes cases, (5) Automate low-value checks.",
+      "tags": ["evals", "product"]
+    },
+    {
+      "id": "eval-tools-1",
+      "front": "What tools help with evals?",
+      "back": "Tools: Hugging Face Evaluate (metrics), LangSmith (logging/tracing), Weights & Biases (experiment tracking), Braintrust (eval platform), Vellum (prompt testing). Many teams build custom eval pipelines.",
+      "tags": ["evals", "tools"]
+    },
+    {
+      "id": "statistical-significance-1",
+      "front": "How do you know if a result is statistically significant?",
+      "back": "Use statistical tests (t-test, chi-square) to compute p-value. p < 0.05 is conventional threshold for significance. For small differences, you need large sample sizes. Use effect size (Cohen's d, relative improvement %) along with p-value.",
+      "tags": ["evals", "testing"]
+    },
+    {
+      "id": "eval-strategy-1",
+      "front": "What should your eval strategy include?",
+      "back": "Include: (1) Baseline metrics (current state), (2) Automated + human evals, (3) Regular A/B tests, (4) Red teaming cadence, (5) Benchmark comparisons, (6) Production monitoring, (7) User feedback loops.",
+      "tags": ["evals", "product"]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "ai-product-strategy",
+  "title": "AI Product Strategy",
+  "description": "Strategic decisions for AI products: build vs. buy vs. fine-tune, responsible AI, and key metrics.",
+  "cards": [
+    {
+      "id": "build-vs-buy-1",
+      "front": "When should you build your own AI model?",
+      "back": "Build when: (1) You have proprietary data competitors don't, (2) Existing models don't meet accuracy/latency needs, (3) You need custom behavior. Cost: $100K–$millions. Timeline: months to years. High risk.",
+      "tags": ["strategy", "core"]
+    },
+    {
+      "id": "build-vs-buy-2",
+      "front": "When should you buy (use a third-party API)?",
+      "back": "Buy when: (1) Existing models (GPT-4, Claude) solve your problem, (2) You lack data/expertise, (3) Speed to market matters. Cost: Pay-per-use. Time: Days to weeks. Low risk, easy to scale.",
+      "tags": ["strategy", "core"]
+    },
+    {
+      "id": "build-vs-buy-3",
+      "front": "When should you fine-tune?",
+      "back": "Fine-tune when: (1) You want baseline model behavior/style (e.g., brand voice), (2) You have 100+ labeled examples, (3) You want better accuracy without building from scratch. Cost: $1K–$100K. Time: Days to weeks.",
+      "tags": ["strategy", "core"]
+    },
+    {
+      "id": "rag-strategy-1",
+      "front": "When is RAG better than fine-tuning?",
+      "back": "Use RAG when your data is: dynamic (changes often), large (too expensive to finetune), or external (docs, databases). RAG lets you update knowledge without retraining. Combine RAG + fine-tuning for best results.",
+      "tags": ["strategy", "rag"]
+    },
+    {
+      "id": "responsible-ai-1",
+      "front": "What is responsible AI?",
+      "back": "Responsible AI means building AI systems that are fair, transparent, accountable, and safe. Includes: bias detection, explainability, privacy, safety testing (red teaming), and human oversight.",
+      "tags": ["responsible", "core"]
+    },
+    {
+      "id": "bias-1",
+      "front": "What kinds of bias should you watch for in AI?",
+      "back": "Training data bias (underrepresented groups), demographic bias (unfair to certain populations), confirmation bias (amplifying existing beliefs), and selection bias (biased training data collection). Audit with diverse test sets and user feedback.",
+      "tags": ["responsible", "core"]
+    },
+    {
+      "id": "fairness-1",
+      "front": "How do you measure AI fairness?",
+      "back": "Fairness metrics: demographic parity (equal outcomes across groups), equalized odds (equal true-positive rates), and calibration (predictions accurate for all subgroups). No single metric covers all fairness concerns; use multiple lenses.",
+      "tags": ["responsible", "product"]
+    },
+    {
+      "id": "transparency-1",
+      "front": "Why is transparency important in AI products?",
+      "back": "Users deserve to know when they're interacting with AI, how decisions are made, and what data was used. Transparency builds trust, enables accountability, and is required by regulations (GDPR, AI Act). Include 'AI disclosure' in your UX.",
+      "tags": ["responsible", "product"]
+    },
+    {
+      "id": "explainability-1",
+      "front": "What is explainability in AI?",
+      "back": "Explainability means users/regulators can understand why an AI made a decision. Techniques: feature importance, LIME, attention visualization. Some models (LLMs) can explain themselves; others (deep learning) require tools.",
+      "tags": ["responsible", "product"]
+    },
+    {
+      "id": "privacy-1",
+      "front": "What are key privacy concerns with AI?",
+      "back": "Data leakage (user data in responses), training on sensitive data, model inversion (reconstructing training data), and differential privacy violations. Mitigate: data minimization, encryption, federated learning, and privacy audits.",
+      "tags": ["responsible", "security"]
+    },
+    {
+      "id": "safety-testing-1",
+      "front": "What is red teaming?",
+      "back": "Red teaming is adversarially testing AI to find failure modes: jailbreaking, harmful outputs, bias, and edge cases. Simulate real-world misuse. Combine manual testing, automated evals, and user feedback.",
+      "tags": ["responsible", "testing"]
+    },
+    {
+      "id": "human-in-loop-1",
+      "front": "What is human-in-the-loop (HITL)?",
+      "back": "HITL means humans review AI outputs before they reach users. Humans catch errors, bias, hallucinations, and provide feedback to improve the model. Essential for high-stakes domains (medical, legal, financial).",
+      "tags": ["responsible", "testing"]
+    },
+    {
+      "id": "metrics-1",
+      "front": "What metrics matter most for AI products?",
+      "back": "Core: accuracy (how often correct), precision (false positives), recall (false negatives), F1 (balance), and latency. Business: revenue, churn, engagement, cost-per-user. User: satisfaction, trust, perceived quality.",
+      "tags": ["strategy", "metrics"]
+    },
+    {
+      "id": "accuracy-1",
+      "front": "How do you improve model accuracy?",
+      "back": "Techniques: use better data (more, cleaner, more representative), use better prompts/models, fine-tune on your domain, use RAG, add human feedback loops, and A/B test variants. Measure on diverse test sets.",
+      "tags": ["strategy", "product"]
+    },
+    {
+      "id": "product-roadmap-1",
+      "front": "How should you plan an AI product roadmap?",
+      "back": "Phase 1 (MVP): prove AI adds value, use off-the-shelf models (API), minimal UX. Phase 2 (Scale): add RAG, optimize prompts, measure metrics. Phase 3 (Productize): fine-tune, custom models, responsible AI checks. Phase 4 (Moat): proprietary data/models.",
+      "tags": ["strategy", "product"]
+    },
+    {
+      "id": "latency-tradeoff-1",
+      "front": "How do you balance accuracy vs. latency?",
+      "back": "Use smaller, faster models for real-time tasks (chat: 100–500ms). Use larger models offline or when accuracy is critical (emails, reports). Cache results. Use retrieval to reduce token count. Consider model distillation (compress large models).",
+      "tags": ["strategy", "product"]
+    },
+    {
+      "id": "cost-optimization-1",
+      "front": "How do you reduce AI product costs?",
+      "back": "Techniques: use cheaper models (Haiku vs. Opus), batch processing (50% discount), cache common queries, use RAG (fewer tokens needed), fine-tune on synthetic data, or build in-house. Monitor cost-per-user metrics closely.",
+      "tags": ["strategy", "business"]
+    },
+    {
+      "id": "competitive-moat-1",
+      "front": "What creates a moat for AI products?",
+      "back": "Moats: proprietary data (hard to copy), network effects (more users = better data), brand trust (responsible AI reputation), and user feedback loops (improve model over time). Raw model access is commodity; differentiation is in data/UX.",
+      "tags": ["strategy", "business"]
+    },
+    {
+      "id": "regulation-1",
+      "front": "What regulations should AI products comply with?",
+      "back": "Key: GDPR (data privacy), AI Act (EU, transparency/accountability), CAN-SPAM (email), CCPA (California privacy). Keep improving: bans on harmful use, bias audits, explainability, and human review requirements. Consult legal.",
+      "tags": ["responsible", "legal"]
+    },
+    {
+      "id": "user-trust-1",
+      "front": "How do you build user trust in AI?",
+      "back": "Be transparent about AI use. Show confidence scores. Offer human override. Admit limitations. Improve accuracy over time. Disclose how data is used. Handle errors gracefully. Trust is built through consistency, not perfection.",
+      "tags": ["strategy", "product"]
+    }
+  ]
+}

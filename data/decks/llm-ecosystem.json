@@ -1,0 +1,127 @@
+{
+  "id": "llm-ecosystem",
+  "title": "LLM Ecosystem",
+  "description": "Landscape of available models: GPT-4, Claude, Gemini, Llama, open vs. closed, and selection criteria.",
+  "cards": [
+    {
+      "id": "gpt4-1",
+      "front": "What is GPT-4?",
+      "back": "GPT-4 (OpenAI) is a multimodal LLM (text + images, o1 adds reasoning). Known for: strong logic, diverse knowledge, good at coding/analysis. Cost: $30/1M input, $60/1M output. Latency: 0.5–5s. Turbo variant with 128K context.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "claude-1",
+      "front": "What is Claude?",
+      "back": "Claude (Anthropic) comes in Haiku (fast/cheap), Sonnet (balanced), Opus (most capable). Known for: safety, reasoning, long-form writing. Cost: Haiku $0.8/1M input, Opus $15/1M input. Context: 200K tokens default, 100K with Haiku.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "gemini-1",
+      "front": "What is Gemini?",
+      "back": "Gemini (Google) comes in Nano (on-device), Pro (web-scale), Ultra (most capable). Multimodal (text, images, video, audio). Native long context. Cost: varies by tier. Integrates with Google services (Docs, Gmail, Search).",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "llama-1",
+      "front": "What is Llama?",
+      "back": "Llama (Meta) is open-source. Llama 2: 7B–70B variants. Fast, efficient, can run locally. Less capable than GPT-4/Claude but cost-effective. Popular for fine-tuning. Llama 3: improved coding, reasoning.",
+      "tags": ["models", "open-source"]
+    },
+    {
+      "id": "open-vs-closed-1",
+      "front": "What's the difference between open and closed models?",
+      "back": "Open (Llama, Mistral): weights public, run locally, custom fine-tune, but lower quality. Closed (GPT-4, Claude): API-only, higher quality, safety guardrails, but vendor lock-in and higher cost.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "open-vs-closed-2",
+      "front": "When should you use open models?",
+      "back": "Use open when: (1) You need privacy (on-prem deployment), (2) Cost is critical, (3) You want to fine-tune on proprietary data, (4) You need inference control. Trade-off: lower quality than closed models.",
+      "tags": ["models", "product"]
+    },
+    {
+      "id": "model-size-1",
+      "front": "What do model parameter counts mean?",
+      "back": "Larger models (70B+ parameters) are more capable but slower/more expensive. Smaller (7B) are faster/cheaper but less capable. Sweet spot varies: 7B-13B for cost-efficient applications, 70B+ for complex reasoning.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "model-selection-1",
+      "front": "How do you choose between models?",
+      "back": "Criteria: (1) Task complexity (simple = small model, complex = large), (2) Latency requirement, (3) Cost budget, (4) Accuracy needed, (5) Multimodal support, (6) Privacy/compliance. Run evals on your data before committing.",
+      "tags": ["models", "product"]
+    },
+    {
+      "id": "multimodal-1",
+      "front": "What is a multimodal model?",
+      "back": "Multimodal models process multiple input types: text, images, video, audio. Examples: GPT-4V, Claude 3 Opus (vision), Gemini (video). Enables use cases: image captioning, document analysis, video understanding.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "vision-1",
+      "front": "What can vision models do?",
+      "back": "Vision models can: read text in images (OCR), describe images, analyze charts/diagrams, detect objects, and answer visual questions. Useful for: document processing, accessibility, e-commerce, medical imaging.",
+      "tags": ["models", "multimodal"]
+    },
+    {
+      "id": "reasoning-1",
+      "front": "What is reasoning in LLMs?",
+      "back": "Reasoning models (o1, o1-mini, future Claude variants) show their work with 'thinking' tokens. Better at: math, logic puzzles, code debugging, complex planning. Slower but more accurate for hard tasks. Higher cost.",
+      "tags": ["models", "advanced"]
+    },
+    {
+      "id": "context-comparison-1",
+      "front": "How do model context windows compare?",
+      "back": "GPT-4 Turbo: 128K. Claude 3 Opus: 200K. Gemini: 1M (experimental). Llama 3: 8K–100K variants. Longer context = more expensive, higher latency. Choose based on your longest document/conversation.",
+      "tags": ["models", "core"]
+    },
+    {
+      "id": "specialized-models-1",
+      "front": "What are specialized models?",
+      "back": "Models fine-tuned for specific tasks: coding (Codex), math (Minerva), medical (Med-PaLM). Less flexible but very accurate for their domain. Consider fine-tuning your own if existing specialized models don't fit.",
+      "tags": ["models", "advanced"]
+    },
+    {
+      "id": "model-distillation-1",
+      "front": "What is model distillation?",
+      "back": "Distillation compresses a large model (teacher) into a smaller one (student) by training the student to mimic teacher outputs. Result: smaller, faster, cheaper model with ~90% of the performance.",
+      "tags": ["models", "advanced"]
+    },
+    {
+      "id": "quantization-1",
+      "front": "What is quantization?",
+      "back": "Quantization reduces model precision (float32 → int8) to reduce size and latency. Example: Llama 70B full = 140GB, quantized = 35GB. Trade-off: slight accuracy loss (~5%), big speed/size gains.",
+      "tags": ["models", "advanced"]
+    },
+    {
+      "id": "moe-1",
+      "front": "What is Mixture of Experts (MoE)?",
+      "back": "MoE routes input to specialized sub-models ('experts'). Only some experts are active per input = fast despite large parameter count. Example: Mixtral, Grok. Trade-off: complex, sometimes less coherent than dense models.",
+      "tags": ["models", "advanced"]
+    },
+    {
+      "id": "api-provider-choice-1",
+      "front": "How do you choose an API provider?",
+      "back": "Consider: (1) Model quality/capabilities, (2) Cost, (3) Latency, (4) Reliability/SLA, (5) Documentation, (6) Regional availability, (7) Privacy/compliance. Most teams use multiple providers for redundancy.",
+      "tags": ["models", "product"]
+    },
+    {
+      "id": "model-updates-1",
+      "front": "How do model updates affect your product?",
+      "back": "Model updates can change behavior (may break your prompts), improve quality, or change pricing. Use versioning (e.g., 'gpt-4-turbo-2024-04-09') to pin versions. Monitor evals to catch regressions.",
+      "tags": ["models", "product"]
+    },
+    {
+      "id": "edge-deployment-1",
+      "front": "Can you run LLMs on edge devices?",
+      "back": "Yes, with tradeoffs. Small models (Llama 7B, Phi, Gemini Nano) can run on phones/local machines. Requires quantization, limited context, slower inference. Privacy benefit: no data sent to servers. Good for offline apps.",
+      "tags": ["models", "product"]
+    },
+    {
+      "id": "model-licensing-1",
+      "front": "What licensing should you check when using models?",
+      "back": "Closed models (GPT-4, Claude): commercial license, API usage. Open models: MIT, Apache 2.0, LLAMA license. Some have restrictions (non-commercial only, attribution required). Check before deploying to production.",
+      "tags": ["models", "legal"]
+    }
+  ]
+}

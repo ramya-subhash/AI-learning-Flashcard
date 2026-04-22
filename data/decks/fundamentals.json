@@ -1,0 +1,127 @@
+{
+  "id": "fundamentals",
+  "title": "LLM Fundamentals",
+  "description": "Core concepts every AI Product Manager should understand: tokens, embeddings, context windows, and model behavior.",
+  "cards": [
+    {
+      "id": "tokens-1",
+      "front": "What is a token?",
+      "back": "A token is the basic unit of text processed by LLMs. One token ≈ 4 characters in English (~0.75 words). Models break input/output into tokens for processing and billing.",
+      "tags": ["tokens", "core"]
+    },
+    {
+      "id": "tokens-2",
+      "front": "Why does tokenization matter for product?",
+      "back": "Token count affects latency, cost, and model context window usage. Long prompts consume more tokens, increasing inference cost and response time. This drives pricing models (cost per 1M tokens).",
+      "tags": ["tokens", "product"]
+    },
+    {
+      "id": "context-window-1",
+      "front": "What is context window?",
+      "back": "The context window is the maximum amount of text (in tokens) an LLM can process at once, including the prompt and historical conversation. GPT-4 Turbo: 128K tokens, Claude 3 Opus: 200K tokens.",
+      "tags": ["context", "core"]
+    },
+    {
+      "id": "context-window-2",
+      "front": "How does context window impact product features?",
+      "back": "Larger context windows enable longer conversations, document summarization, retrieval-augmented generation (RAG), and multi-document analysis. Smaller windows limit use cases but reduce latency and cost.",
+      "tags": ["context", "product"]
+    },
+    {
+      "id": "embeddings-1",
+      "front": "What are embeddings?",
+      "back": "Embeddings are fixed-size vector representations of text that capture semantic meaning. Used for similarity search, clustering, and retrieval in RAG systems. Common dims: 384 (small), 768 (medium), 1536 (large).",
+      "tags": ["embeddings", "core"]
+    },
+    {
+      "id": "embeddings-2",
+      "front": "When should you use embeddings in your product?",
+      "back": "Use embeddings for semantic search, content recommendation, duplicate detection, and RAG pipelines. They enable 'finding similar items' without keyword matching and form the backbone of knowledge retrieval systems.",
+      "tags": ["embeddings", "product"]
+    },
+    {
+      "id": "hallucination-1",
+      "front": "What is hallucination?",
+      "back": "Hallucination is when an LLM generates false or made-up information with high confidence. The model isn't 'lying'—it's predicting plausible-sounding text based on patterns, even when facts are incorrect.",
+      "tags": ["hallucination", "core"]
+    },
+    {
+      "id": "hallucination-2",
+      "front": "How do you mitigate hallucinations in production?",
+      "back": "Use RAG (ground responses in real data), fact-checking pipelines, confidence scoring, output validation against a knowledge base, and human-in-the-loop review for critical use cases.",
+      "tags": ["hallucination", "product"]
+    },
+    {
+      "id": "temperature-1",
+      "front": "What is temperature in LLMs?",
+      "back": "Temperature controls randomness in text generation. Range 0–2: low (0–0.5) = deterministic/focused, medium (0.7–1) = balanced, high (1.5+) = creative/diverse. Default: ~1.0.",
+      "tags": ["parameters", "core"]
+    },
+    {
+      "id": "temperature-2",
+      "front": "When should you adjust temperature?",
+      "back": "Use low temperature (0.2–0.5) for fact-based tasks (QA, summaries). Use higher temperature (0.8–1.2) for creative tasks (brainstorming, content generation). Avoid extreme temps unless needed for specific UX.",
+      "tags": ["parameters", "product"]
+    },
+    {
+      "id": "grounding-1",
+      "front": "What does it mean to ground an LLM?",
+      "back": "Grounding means connecting LLM outputs to real-world data (documents, databases, APIs) to ensure responses are factually accurate. RAG is the most common grounding technique.",
+      "tags": ["grounding", "core"]
+    },
+    {
+      "id": "fine-tuning-1",
+      "front": "What is fine-tuning?",
+      "back": "Fine-tuning adapts a pre-trained LLM to a specific task using labeled examples. Trains on your data to improve performance on niche tasks. Slower/more expensive than prompting but often more reliable.",
+      "tags": ["training", "core"]
+    },
+    {
+      "id": "fine-tuning-2",
+      "front": "When should you fine-tune vs. use RAG?",
+      "back": "Fine-tune for style, format, or behavior (e.g., 'respond as a pirate'). Use RAG for knowledge (e.g., product docs). Fine-tune when you have 100+ high-quality labeled examples and want to improve baseline quality.",
+      "tags": ["training", "product"]
+    },
+    {
+      "id": "latency-1",
+      "front": "What causes LLM latency?",
+      "back": "Latency depends on model size, input length, output length, hardware, and concurrent requests. Token generation is sequential: first token latency (~0.1–1s) + time-per-token (10–50ms). Total output scales linearly with output tokens.",
+      "tags": ["performance", "core"]
+    },
+    {
+      "id": "throughput-1",
+      "front": "What is throughput in LLMs?",
+      "back": "Throughput is how many tokens/requests the model can process per second. Affected by batch size, GPU memory, model size, and hardware. Batch processing increases throughput but adds latency (not suitable for real-time chat).",
+      "tags": ["performance", "core"]
+    },
+    {
+      "id": "cost-1",
+      "front": "How are LLM costs typically structured?",
+      "back": "Most providers charge per 1M input tokens + per 1M output tokens (separate rates). GPT-4: ~$30/1M input, $60/1M output. Larger models cost more. Batch processing offers discounts (e.g., 50% cheaper).",
+      "tags": ["product", "business"]
+    },
+    {
+      "id": "rag-1",
+      "front": "What is RAG (Retrieval-Augmented Generation)?",
+      "back": "RAG is a technique that retrieves relevant documents/data before generating a response, grounding the LLM in real information. Steps: user query → semantic search → retrieve docs → augment prompt → LLM response.",
+      "tags": ["rag", "core"]
+    },
+    {
+      "id": "rag-2",
+      "front": "When should you use RAG?",
+      "back": "Use RAG for Q&A over documents, product support, knowledge base retrieval, and reducing hallucinations. Best when you have a corpus of reliable data and want accurate, fact-checked responses.",
+      "tags": ["rag", "product"]
+    },
+    {
+      "id": "prompt-engineering-1",
+      "front": "What is prompt engineering?",
+      "back": "Prompt engineering is the practice of crafting inputs to LLMs to get better outputs. Includes specifying task, context, format, examples, and constraints. Often as effective as fine-tuning but faster and cheaper.",
+      "tags": ["prompts", "core"]
+    },
+    {
+      "id": "inference-vs-training",
+      "front": "What's the difference between inference and training?",
+      "back": "Training: adapting a model on new data (expensive, slow, one-time). Inference: running a trained model to make predictions (fast, cheaper, per-request). Most AI products use inference on pre-trained models.",
+      "tags": ["training", "core"]
+    }
+  ]
+}
